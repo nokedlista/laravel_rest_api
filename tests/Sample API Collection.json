@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Sample API Collection",
+    "description": "",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{api_url}}/users/login?nokedli=1234",
+          "protocol": "",
+          "host": [
+            "{{api_url}}"
+          ],
+          "path": [
+            "users",
+            "login?nokedli=1234"
+          ],
+          "query": [
+            {
+              "key": "nokedli",
+              "value": "1234"
+            }
+          ],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"nokedli@gmail.com\",\n  \"password\": \"1234\"\n  \n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "new_user",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "{{token}}",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "{{api_url}}/users",
+          "protocol": "",
+          "host": [
+            "{{api_url}}"
+          ],
+          "path": [
+            "users"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"András\",\n  \"email\": \"andras@gmail.com\",\n  \"password\": \"1234\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "index_products",
+      "event": [],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "{{api_url}}/products",
+          "protocol": "",
+          "host": [
+            "{{api_url}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "add_product",
+      "event": [],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "2|kSXteyhrdqKla5swCCyF3Rp2qcVxKlrZJjAnlTOc67d74ae2",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "{{api_url}}/products",
+          "protocol": "",
+          "host": [
+            "{{api_url}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"category\": \"alap2\",\n  \"name\": \"teszt2\",\n  \"description\": \"Egy twszt2 miatt valami tesztelni\",\n  \"picture\": \"c://valami/kep/teszt2\",\n  \"price\": 350,\n  \"stock\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "delete_product",
+      "event": [],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "auth": {
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "2|kSXteyhrdqKla5swCCyF3Rp2qcVxKlrZJjAnlTOc67d74ae2",
+            "type": "string"
+          }
+        },
+        "description": "",
+        "url": {
+          "raw": "{{api_url}}/products/1",
+          "protocol": "",
+          "host": [
+            "{{api_url}}"
+          ],
+          "path": [
+            "products",
+            "1"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "api_url",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
