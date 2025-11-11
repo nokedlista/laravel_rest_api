@@ -8,7 +8,8 @@ class Product extends Model
 {
     public $timestamps = false;
     protected $fillable = [
-        'category',
+        'id',
+        'category_id',
         'name',
         'description',
         'picture',

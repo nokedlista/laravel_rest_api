@@ -17,10 +17,15 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
+        User::factory()->create(
+            [
             'name' => 'nokedli',
             'email' => 'nokedli@gmail.com',
             "password" => '1234'
-        ]);
+            ]
+            
+        );
+        $this->call(CategorySeeder::class);
+        $this->call(ProductSeeder::class);
     }
 }

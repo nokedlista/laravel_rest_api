@@ -12,13 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->smallInteger('id')->unsigned()->autoIncrement();
-            $table->string('category', 255)->notNull();
+            $table->id();
+            $table->unsignedBigInteger('category_id')->notNull();
             $table->string('name', 255)->notNull();
             $table->string('description', 255)->notNull();
             $table->string('picture', 255)->notNull();
             $table->mediumInteger('price')->notNull();
             $table->mediumInteger('stock')->notNull();
+
+            $table->foreign('category_id')->references('id')->on('categories');
+
         });
     }
 
