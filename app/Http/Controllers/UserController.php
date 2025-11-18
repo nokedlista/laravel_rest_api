@@ -32,7 +32,7 @@ class UserController extends Controller
         $user->token = $user->createToken('access')->plainTextToken;
         
         return response()->json([
-            'user' => $user
+            $user->token
         ]);
     }
 

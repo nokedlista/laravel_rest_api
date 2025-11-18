@@ -23,7 +23,7 @@ class ProductRequest extends FormRequest
 		{
 			if ($this->method() === 'PUT') {
 				return [
-					'category' => 'nullable|string|min:2',
+					'category_id' => 'int',
 					'name' => 'nullable|string|max:255|min:3',
 					'description' => 'nullable|string|min:10',
 					'picture' => 'nullable|string|min:20',
@@ -33,7 +33,7 @@ class ProductRequest extends FormRequest
 			}
 			
 			return [
-				'category' => 'required|string|min:2',
+				'category_id' => 'required|int',
 				'name' => 'required|string|max:255|min:3',
 				'description' => 'required|string|min:10',
 				'picture' => 'required|string|min:20',
